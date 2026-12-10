@@ -3,64 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Cracker — Entry & Guess Game</title>
+    <title>CodeBreaker — Official Guessing Arena</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark">
-    <div class="app">
-        <header class="top">
-            <div>
-                <h1>CodeBreaker</h1>
-                <p class="sub">Pay entry once • Guess letters until you crack it</p>
-            </div>
-            <button id="themeBtn" class="ghost-btn" type="button">Light Mode</button>
-        </header>
 
-        <!-- Simulated Practice Wallet -->
-        <section class="wallet-card">
-            <div>
-                <span class="label">Practice Balance</span>
-                <div class="balance" id="balanceDisplay">₦0</div>
+    <!-- Top Browser Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="brand">
+                <span class="brand-logo">CB</span>
+                <span class="brand-name">CodeBreaker</span>
             </div>
-            <div class="wallet-actions">
-                <button id="depositBtn" class="btn success" type="button">+ Deposit ₦1,000</button>
-                <button id="withdrawBtn" class="btn ghost-btn" type="button">Withdraw</button>
+
+            <div class="nav-actions">
+                <button id="themeBtn" class="icon-btn" type="button" title="Toggle Theme">☀️ Light</button>
+                <div id="userNavControls" class="user-controls" hidden>
+                    <span class="user-badge" id="navUsername">@player</span>
+                    <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- AUTH VIEW (Login & Signup Screen) -->
+    <main id="authView" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button id="showLoginTab" class="tab-btn active" type="button">Login</button>
+                <button id="showSignupTab" class="tab-btn" type="button">Create Account</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <p class="muted">Sign in to access your wallet and active rounds.</p>
+
+                <div class="field">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                </div>
+
+                <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+
+                <p class="error-msg" id="loginError"></p>
+                <button type="submit" class="btn primary full">Sign In</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form" hidden>
+                <h2>Create Player Account</h2>
+                <p class="muted">Register to get a ₦1,000 practice welcome bonus.</p>
+
+                <div class="field">
+                    <label for="signupUsername">Choose Username</label>
+                    <input type="text" id="signupUsername" placeholder="e.g. ebuka_01" minlength="3" required>
+                </div>
+
+                <div class="field">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="signupPassword">Create Password</label>
+                    <input type="password" id="signupPassword" placeholder="Minimum 4 characters" minlength="4" required>
+                </div>
+
+                <p class="error-msg" id="signupError"></p>
+                <button type="submit" class="btn primary full">Create Account</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- DASHBOARD VIEW (Main App After Login) -->
+    <main id="dashboardView" class="dashboard" hidden>
+        <!-- Player Welcome & Wallet Banner -->
+        <section class="wallet-banner">
+            <div class="wallet-left">
+                <span class="eyebrow">AVAILABLE WALLET BALANCE</span>
+                <div class="balance-amount" id="balanceDisplay">₦0</div>
+                <span class="account-meta" id="accountEmailDisplay">player@email.com</span>
+            </div>
+
+            <div class="wallet-right">
+                <button id="openDepositBtn" class="btn success" type="button">+ Deposit</button>
+                <button id="openWithdrawBtn" class="btn secondary" type="button">Withdraw</button>
             </div>
         </section>
 
-        <!-- Round Status & Entry -->
-        <section class="card">
-            <div class="round-head">
-                <span>Secret Code Length: <strong id="codeLength">6 Letters</strong></span>
-                <span class="pill" id="statusPill">Locked</span>
+        <!-- Quick Wallet Action Box (Deposit / Withdraw) -->
+        <section id="walletActionCard" class="card action-panel" hidden>
+            <div class="panel-header">
+                <h3 id="walletPanelTitle">Fund Practice Wallet</h3>
+                <button id="closeWalletPanel" class="close-x" type="button">✕</button>
             </div>
-            <p class="hint" id="statusText">Pay the ₦500 entry fee to unlock unlimited guesses for this round.</p>
-            <button id="enterRoundBtn" class="btn primary full" type="button">Pay ₦500 Entry & Start</button>
+            <div class="preset-row" id="depositPresets">
+                <button type="button" class="chip" data-amt="500">+₦500</button>
+                <button type="button" class="chip" data-amt="1000">+₦1,000</button>
+                <button type="button" class="chip" data-amt="5000">+₦5,000</button>
+            </div>
+            <div class="input-group">
+                <input type="number" id="walletAmountInput" placeholder="Enter amount in Naira (₦)" min="100">
+                <button id="confirmWalletActionBtn" class="btn primary" type="button">Confirm</button>
+            </div>
+            <p class="small-note" id="walletPanelNote"></p>
         </section>
 
-        <!-- Guess Box (Active after paying entry) -->
-        <section class="card" id="guessSection" hidden>
-            <label for="guessInput" class="label">Enter Your Password Guess</label>
-            <div class="guess-row">
-                <input type="text" id="guessInput" maxlength="20" placeholder="Type letters..." autocomplete="off">
-                <button id="guessBtn" class="btn primary" type="button">Guess</button>
-            </div>
-            <p class="feedback" id="feedbackText"></p>
-            <div class="meta-row">
-                <span>Attempts: <strong id="attemptsCount">0</strong></span>
-                <span>Prize: <strong id="prizeDisplay">₦5,000</strong></span>
-            </div>
-        </section>
+        <!-- Main Arena Grid -->
+        <div class="arena-grid">
+            <!-- Game Card -->
+            <section class="card game-card">
+                <div class="card-top">
+                    <div>
+                        <span class="eyebrow">ACTIVE VAULT ROUND</span>
+                        <h2 id="roundTitle">Round #1 — 6-Letter Password</h2>
+                    </div>
+                    <span class="status-badge locked" id="statusPill">LOCKED</span>
+                </div>
 
-        <!-- Guess History -->
-        <section class="card">
-            <h2>Recent Tries</h2>
-            <ul id="historyList" class="history-list">
-                <li class="empty">No guesses yet.</li>
-            </ul>
-        </section>
-    </div>
+                <div class="prize-strip">
+                    <div>
+                        <span class="muted">Entry Fee</span>
+                        <strong>₦500 (One-Time)</strong>
+                    </div>
+                    <div>
+                        <span class="muted">Jackpot Prize</span>
+                        <strong class="prize-text">₦5,000</strong>
+                    </div>
+                    <div>
+                        <span class="muted">Guesses</span>
+                        <strong>Unlimited</strong>
+                    </div>
+                </div>
+
+                <!-- Locked State -->
+                <div id="lockedBox" class="locked-box">
+                    <p>Unlock this round once to submit unlimited password guesses until you crack the exact word.</p>
+                    <button id="enterRoundBtn" class="btn primary full" type="button">Pay ₦500 Entry & Unlock Vault</button>
+                </div>
+
+                <!-- Unlocked Gameplay State -->
+                <div id="guessBox" class="guess-box" hidden>
+                    <label for="guessInput" class="field-label">Enter 6-Letter Password Guess</label>
+                    <div class="input-group">
+                        <input type="text" id="guessInput" maxlength="12" placeholder="TYPE PASSWORD..." autocomplete="off">
+                        <button id="guessBtn" class="btn primary" type="button">Submit</button>
+                    </div>
+                    <div id="feedbackBanner" class="feedback-banner">Vault unlocked! Start guessing letters.</div>
+                    <div class="attempt-footer">
+                        <span>Attempts Used: <strong id="attemptsCount">0</strong></span>
+                        <span>Mode: <strong>Endless Until Win</strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity & Ledger Card -->
+            <section class="card activity-card">
+                <div class="activity-tabs">
+                    <button id="tabGuesses" class="mini-tab active" type="button">Guess Log</button>
+                    <button id="tabTransactions" class="mini-tab" type="button">Wallet History</button>
+                </div>
+
+                <ul id="guessHistoryList" class="feed-list">
+                    <li class="empty">No guesses submitted in this round yet.</li>
+                </ul>
+
+                <ul id="txHistoryList" class="feed-list" hidden>
+                    <li class="empty">No wallet transactions yet.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
-</html>
+                        </html>
+                    
