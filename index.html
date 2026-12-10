@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Cracker — Entry & Guess Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+    <div class="app">
+        <header class="top">
+            <div>
+                <h1>CodeBreaker</h1>
+                <p class="sub">Pay entry once • Guess letters until you crack it</p>
+            </div>
+            <button id="themeBtn" class="ghost-btn" type="button">Light Mode</button>
+        </header>
 
+        <!-- Simulated Practice Wallet -->
+        <section class="wallet-card">
+            <div>
+                <span class="label">Practice Balance</span>
+                <div class="balance" id="balanceDisplay">₦0</div>
+            </div>
+            <div class="wallet-actions">
+                <button id="depositBtn" class="btn success" type="button">+ Deposit ₦1,000</button>
+                <button id="withdrawBtn" class="btn ghost-btn" type="button">Withdraw</button>
+            </div>
+        </section>
+
+        <!-- Round Status & Entry -->
+        <section class="card">
+            <div class="round-head">
+                <span>Secret Code Length: <strong id="codeLength">6 Letters</strong></span>
+                <span class="pill" id="statusPill">Locked</span>
+            </div>
+            <p class="hint" id="statusText">Pay the ₦500 entry fee to unlock unlimited guesses for this round.</p>
+            <button id="enterRoundBtn" class="btn primary full" type="button">Pay ₦500 Entry & Start</button>
+        </section>
+
+        <!-- Guess Box (Active after paying entry) -->
+        <section class="card" id="guessSection" hidden>
+            <label for="guessInput" class="label">Enter Your Password Guess</label>
+            <div class="guess-row">
+                <input type="text" id="guessInput" maxlength="20" placeholder="Type letters..." autocomplete="off">
+                <button id="guessBtn" class="btn primary" type="button">Guess</button>
+            </div>
+            <p class="feedback" id="feedbackText"></p>
+            <div class="meta-row">
+                <span>Attempts: <strong id="attemptsCount">0</strong></span>
+                <span>Prize: <strong id="prizeDisplay">₦5,000</strong></span>
+            </div>
+        </section>
+
+        <!-- Guess History -->
+        <section class="card">
+            <h2>Recent Tries</h2>
+            <ul id="historyList" class="history-list">
+                <li class="empty">No guesses yet.</li>
+            </ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
