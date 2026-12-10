@@ -1,1 +1,199 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0b1120;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --success: #10b981;
+    --danger: #ef4444;
+}
 
+body:not(.dark) {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-alt: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.sub, .hint, .label {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.card, .wallet-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.wallet-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.balance {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.wallet-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+}
+
+.btn.primary {
+    background: var(--primary);
+}
+
+.btn.success {
+    background: var(--success);
+}
+
+.btn.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.ghost-btn {
+    background: var(--card-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.round-head, .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.pill {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.hint {
+    margin-top: 8px;
+}
+
+.guess-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+input {
+    flex: 1;
+    background: var(--card-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+.feedback {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 20px;
+}
+
+.meta-row {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-list li {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.empty {
+    color: var(--muted);
+    justify-content: center !important;
+  }
